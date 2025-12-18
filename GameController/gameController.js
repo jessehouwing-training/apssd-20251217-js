@@ -1,15 +1,25 @@
+var colors = require("cli-color");
+
 class GameController {
     static InitializeShips() {
-        var colors = require("cli-color");
         const Ship = require("./ship.js");
         var ships = [
-            new Ship("Aircraft Carrier", 5, colors.CadetBlue),
-            new Ship("Battleship", 4, colors.Red),
-            new Ship("Submarine", 3, colors.Chartreuse),
-            new Ship("Destroyer", 3, colors.Yellow),
-            new Ship("Patrol Boat", 2, colors.Orange)
+            new Ship("Aircraft Carrier", 5, colors.blue),
+            new Ship("Battleship", 4, colors.red),
+            new Ship("Submarine", 3, colors.green),
+            new Ship("Destroyer", 3, colors.yellow),
+            new Ship("Patrol Boat", 2, colors.magenta)
         ];
         return ships;
+    }
+
+    static get WaterColor() {
+        return colors.blue;
+    }
+
+    static get PlayerColors() {
+        // index 0 = human player, index 1 = computer
+        return [colors.cyan, colors.red];
     }
 
     static CheckIsHit(ships, shot) {
