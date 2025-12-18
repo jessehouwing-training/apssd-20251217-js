@@ -1,4 +1,4 @@
-const colors = require('cli-color');
+var colors = require("cli-color");
 
 class GameController {
     static InitializeShips() {
@@ -11,6 +11,15 @@ class GameController {
             new Ship("Patrol Boat", 2, colors.magenta)
         ];
         return ships;
+    }
+
+    static get WaterColor() {
+        return colors.blue;
+    }
+
+    static get PlayerColors() {
+        // index 0 = human player, index 1 = computer
+        return [colors.cyan, colors.red];
     }
 
     static CheckIsHit(ships, shot) {
