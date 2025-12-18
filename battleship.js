@@ -5,6 +5,7 @@ const cliColor = require('cli-color');
 const beep = require('beepbeep');
 const position = require("./GameController/position.js");
 const letters = require("./GameController/letters.js");
+const { showExplosion } = require('./ui/explosion.js').default;
 let telemetryWorker;
 
 class Battleship {
@@ -55,18 +56,21 @@ class Battleship {
 
             telemetryWorker.postMessage({eventName: 'Player_ShootPosition', properties:  {Position: position.toString(), IsHit: isHit}});
 
-            if (isHit) {
-                beep();
+            showExplosion(isHit);
+            // if (isHit) {
+                
 
-                console.log("                \\         .  ./");
-                console.log("              \\      .:\";'.:..\"   /");
-                console.log("                  (M^^.^~~:.'\").");
-                console.log("            -   (/  .    . . \\ \\)  -");
-                console.log("               ((| :. ~ ^  :. .|))");
-                console.log("            -   (\\- |  \\ /  |  /)  -");
-                console.log("                 -\\  \\     /  /-");
-                console.log("                   \\  \\   /  /");
-            }
+            //     console.log(cliColor.red("                \\         .  ./"));
+            //     console.log(cliColor.red("              \\      .:\";'.:..\"   /"));
+            //     console.log(cliColor.red("                  (M^^.^~~:.'\")."));
+            //     console.log(cliColor.red("            -   (/  .    . . \\ \\)  -"));
+            //     console.log(cliColor.red("               ((| :. ~ ^  :. .|))"));
+            //     console.log(cliColor.red("            -   (\\- |  \\ /  |  /)  -"));
+            //     console.log(cliColor.red("                 -\\  \\     /  /-"));
+            //     console.log(cliColor.red("                   \\  \\   /  /"));
+            //     console.log(cliColor.blue("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"));
+               
+            // }
 
             console.log(isHit ? "Yeah ! Nice hit !" : "Miss");
 
@@ -85,16 +89,17 @@ class Battleship {
             console.log();
             console.log(`Computer shot in ${computerPos.column}${computerPos.row} and ` + (isHit ? `has hit your ship !` : `miss`));
             if (isHit) {
-                beep();
+                beep(2, 300);
 
-                console.log("                \\         .  ./");
-                console.log("              \\      .:\";'.:..\"   /");
-                console.log("                  (M^^.^~~:.'\").");
-                console.log("            -   (/  .    . . \\ \\)  -");
-                console.log("               ((| :. ~ ^  :. .|))");
-                console.log("            -   (\\- |  \\ /  |  /)  -");
-                console.log("                 -\\  \\     /  /-");
-                console.log("                   \\  \\   /  /");
+                console.log(cliColor.red("                \\         .  ./"));
+                console.log(cliColor.red("              \\      .:\";'.:..\"   /"));
+                console.log(cliColor.red("                  (M^^.^~~:.'\")."));
+                console.log(cliColor.red("            -   (/  .    . . \\ \\)  -"));
+                console.log(cliColor.red("               ((| :. ~ ^  :. .|))"));
+                console.log(cliColor.red("            -   (\\- |  \\ /  |  /)  -"));
+                console.log(cliColor.red("                 -\\  \\     /  /-"));
+                console.log(cliColor.red("                   \\  \\   /  /"));
+                         console.log(cliColor.blue("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"));
             }
 
             // Check if computer won
