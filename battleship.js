@@ -57,20 +57,6 @@ class Battleship {
             telemetryWorker.postMessage({eventName: 'Player_ShootPosition', properties:  {Position: position.toString(), IsHit: isHit}});
 
             showExplosion(isHit);
-            // if (isHit) {
-                
-
-            //     console.log(cliColor.red("                \\         .  ./"));
-            //     console.log(cliColor.red("              \\      .:\";'.:..\"   /"));
-            //     console.log(cliColor.red("                  (M^^.^~~:.'\")."));
-            //     console.log(cliColor.red("            -   (/  .    . . \\ \\)  -"));
-            //     console.log(cliColor.red("               ((| :. ~ ^  :. .|))"));
-            //     console.log(cliColor.red("            -   (\\- |  \\ /  |  /)  -"));
-            //     console.log(cliColor.red("                 -\\  \\     /  /-"));
-            //     console.log(cliColor.red("                   \\  \\   /  /"));
-            //     console.log(cliColor.blue("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"));
-               
-            // }
 
             console.log(isHit ? "Yeah ! Nice hit !" : "Miss");
 
@@ -88,19 +74,8 @@ class Battleship {
 
             console.log();
             console.log(`Computer shot in ${computerPos.column}${computerPos.row} and ` + (isHit ? `has hit your ship !` : `miss`));
-            if (isHit) {
-                beep(2, 300);
-
-                console.log(cliColor.red("                \\         .  ./"));
-                console.log(cliColor.red("              \\      .:\";'.:..\"   /"));
-                console.log(cliColor.red("                  (M^^.^~~:.'\")."));
-                console.log(cliColor.red("            -   (/  .    . . \\ \\)  -"));
-                console.log(cliColor.red("               ((| :. ~ ^  :. .|))"));
-                console.log(cliColor.red("            -   (\\- |  \\ /  |  /)  -"));
-                console.log(cliColor.red("                 -\\  \\     /  /-"));
-                console.log(cliColor.red("                   \\  \\   /  /"));
-                         console.log(cliColor.blue("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"));
-            }
+            
+            showExplosion(isHit);
 
             // Check if computer won
             if (gameController.areAllShipsSunk(this.myFleet)) {
