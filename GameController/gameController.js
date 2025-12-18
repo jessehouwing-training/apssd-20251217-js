@@ -1,13 +1,14 @@
+const colors = require('cli-color');
+
 class GameController {
     static InitializeShips() {
-        var colors = require("cli-color");
         const Ship = require("./ship.js");
         var ships = [
-            new Ship("Aircraft Carrier", 5, colors.CadetBlue),
-            new Ship("Battleship", 4, colors.Red),
-            new Ship("Submarine", 3, colors.Chartreuse),
-            new Ship("Destroyer", 3, colors.Yellow),
-            new Ship("Patrol Boat", 2, colors.Orange)
+            new Ship("Aircraft Carrier", 5, colors.blue),
+            new Ship("Battleship", 4, colors.red),
+            new Ship("Submarine", 3, colors.green),
+            new Ship("Destroyer", 3, colors.yellow),
+            new Ship("Patrol Boat", 2, colors.magenta)
         ];
         return ships;
     }
@@ -20,8 +21,10 @@ class GameController {
         var returnvalue = false;
         ships.forEach(function (ship) {
             ship.positions.forEach(position => {
-                if (position.row == shot.row && position.column == shot.column)
+                if (position.row == shot.row && position.column == shot.column) {
                     returnvalue = true;
+                    ship.registerHit(shot);
+                }
             });
         });
         return returnvalue;
@@ -29,6 +32,16 @@ class GameController {
 
     static isShipValid(ship) {
         return ship.positions.length == ship.size;
+    }
+
+    static isPositionInBounds(position) {
+        // Board is A-H (1-8) for columns and 1-8 for rows
+        return position.column >= 1 && position.column <= 8 && 
+               position.row >= 1 && position.row <= 8;
+    }
+
+    static areAllShipsSunk(ships) {
+        return ships.every(ship => ship.isSunk());
     }
 }
 

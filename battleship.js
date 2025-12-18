@@ -14,19 +14,19 @@ class Battleship {
         console.log("Starting...");
         telemetryWorker.postMessage({eventName: 'ApplicationStarted', properties:  {Technology: 'Node.js'}});
 
-        console.log(cliColor.magenta("                                     |__"));
-        console.log(cliColor.magenta("                                     |\\/"));
-        console.log(cliColor.magenta("                                     ---"));
-        console.log(cliColor.magenta("                                     / | ["));
-        console.log(cliColor.magenta("                              !      | |||"));
-        console.log(cliColor.magenta("                            _/|     _/|-++'"));
-        console.log(cliColor.magenta("                        +  +--|    |--|--|_ |-"));
-        console.log(cliColor.magenta("                     { /|__|  |/\\__|  |--- |||__/"));
-        console.log(cliColor.magenta("                    +---------------___[}-_===_.'____                 /\\"));
-        console.log(cliColor.magenta("                ____`-' ||___-{]_| _[}-  |     |_[___\\==--            \\/   _"));
-        console.log(cliColor.magenta(" __..._____--==/___]_|__|_____________________________[___\\==--____,------' .7"));
-        console.log(cliColor.magenta("|                        Welcome to Battleship                         BB-61/"));
-        console.log(cliColor.magenta(" \\_________________________________________________________________________|"));
+        console.log(cliColor.red("                                     |__"));
+        console.log(cliColor.red("                                     |\\/"));
+        console.log(cliColor.red("                                     ---"));
+        console.log(cliColor.red("                                     / | ["));
+        console.log(cliColor.red("                              !      | |||"));
+        console.log(cliColor.red("                            _/|     _/|-++'"));
+        console.log(cliColor.red("                        +  +--|    |--|--|_ |-"));
+        console.log(cliColor.red("                     { /|__|  |/\\__|  |--- |||__/"));
+        console.log(cliColor.red("                    +---------------___[}-_===_.'____                 /\\"));
+        console.log(cliColor.red("                ____`-' ||___-{]_| _[}-  |     |_[___\\==--            \\/   _"));
+        console.log(cliColor.red(" __..._____--==/___]_|__|_____________________________[___\\==--____,------' .7"));
+        console.log(cliColor.red("|                        Welcome to Battleship                         BB-61/"));
+        console.log(cliColor.red(" \\_________________________________________________________________________|"));
         console.log();
 
         this.InitializeGame();
@@ -70,6 +70,13 @@ class Battleship {
 
             console.log(isHit ? "Yeah ! Nice hit !" : "Miss");
 
+            // Check if player won
+            if (gameController.areAllShipsSunk(this.enemyFleet)) {
+                console.log();
+                console.log(cliColor.green("*** CONGRATULATIONS! YOU WON! ALL ENEMY SHIPS ARE SUNK! ***"));
+                break;
+            }
+
             var computerPos = this.GetRandomPosition();
             isHit = gameController.CheckIsHit(this.myFleet, computerPos);
 
@@ -88,6 +95,13 @@ class Battleship {
                 console.log("            -   (\\- |  \\ /  |  /)  -");
                 console.log("                 -\\  \\     /  /-");
                 console.log("                   \\  \\   /  /");
+            }
+
+            // Check if computer won
+            if (gameController.areAllShipsSunk(this.myFleet)) {
+                console.log();
+                console.log(cliColor.red("*** GAME OVER! COMPUTER WON! ALL YOUR SHIPS ARE SUNK! ***"));
+                break;
             }
         }
         while (true);
@@ -120,7 +134,6 @@ class Battleship {
         console.log("Please position your fleet (Game board size is from A to H and 1 to 8) :");
 
         this.myFleet.forEach(function (ship) {
-            console.log();
             console.log(`Please enter the positions for the ${ship.name} (size: ${ship.size})`);
             for (var i = 1; i < ship.size + 1; i++) {
                     console.log(`Enter position ${i} of ${ship.size} (i.e A3):`);
@@ -143,7 +156,7 @@ class Battleship {
         this.enemyFleet[1].addPosition(new position(letters.E, 6));
         this.enemyFleet[1].addPosition(new position(letters.E, 7));
         this.enemyFleet[1].addPosition(new position(letters.E, 8));
-        this.enemyFleet[1].addPosition(new position(letters.E, 9));
+        this.enemyFleet[1].addPosition(new position(letters.E, 1));
 
         this.enemyFleet[2].addPosition(new position(letters.A, 3));
         this.enemyFleet[2].addPosition(new position(letters.B, 3));
