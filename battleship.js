@@ -48,9 +48,9 @@ class Battleship {
         console.log("    \"\"\"\"");
 
         do {
-            console.log();
-            console.log("Player, it's your turn");
-            console.log("Enter coordinates for your shot :");
+            console.log(cliColor.green("============= Player turn =============="));
+            console.log(cliColor.green("Player, it's your turn"));
+            console.log(cliColor.green("Enter coordinates for your shot :"));
             var position = Battleship.ParsePosition(readline.question());
             var isHit = gameController.CheckIsHit(this.enemyFleet, position);
 
@@ -58,8 +58,10 @@ class Battleship {
 
             showExplosion(isHit);
 
-            console.log(isHit ? "Yeah ! Nice hit !" : "Miss");
-
+            console.log(isHit ? cliColor.green("Yeah ! Nice hit !") : cliColor.red("Missed !"));
+           
+            console.log();
+            console.log(cliColor.green("========================================="));
             // Check if player won
             if (gameController.areAllShipsSunk(this.enemyFleet)) {
                 console.log();
@@ -71,12 +73,18 @@ class Battleship {
             isHit = gameController.CheckIsHit(this.myFleet, computerPos);
 
             telemetryWorker.postMessage({eventName: 'Computer_ShootPosition', properties:  {Position: computerPos.toString(), IsHit: isHit}});
-
             console.log();
-            console.log(`Computer shot in ${computerPos.column}${computerPos.row} and ` + (isHit ? `has hit your ship !` : `miss`));
-            
+            console.log();
+            console.log();
+            console.log(cliColor.yellow("============= Computer turn =============="));
+            console.log();
+            console.log(cliColor.yellow(`Computer shot in ${computerPos.column}${computerPos.row} and `) + (isHit ? `${cliColor.yellow('has hit your ship!')}` : `${cliColor.red('missed!')}`));
             showExplosion(isHit);
-
+            console.log();
+            console.log(cliColor.yellow("========================================="));
+            console.log();
+            console.log();
+            console.log();
             // Check if computer won
             if (gameController.areAllShipsSunk(this.myFleet)) {
                 console.log();

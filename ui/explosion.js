@@ -14,7 +14,7 @@ function showExplosion(isHit) {
         console.log(cliColor.red("                   \\  \\   /  /"));
         console.log(cliColor.blue("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"));
     } else {
-        return null;
+        console.log(cliColor.blue("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"));
     }
 }
 
