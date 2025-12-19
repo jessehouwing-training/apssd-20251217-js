@@ -16,7 +16,8 @@ class Ship {
     }
 
     isSunk() {
-        return this.hitPositions.length === this.size;
+        // treat as sunk when every position is present in hitPositions
+        return this.positions.length > 0 && this.positions.every(pos => this.hitPositions.some(hit => JSON.stringify(hit) === JSON.stringify(pos)));
     }
 }
 
