@@ -1,11 +1,11 @@
-import beep from "beepbeep";
-import cliColor from "cli-color";
+const beep = require('beepbeep');
+const cliColor = require('cli-color');
 
 function showExplosion(isHit) {
     if (isHit) {
         beep(2, 300);
         console.log(cliColor.red("                \\         .  ./"));
-        console.log(cliColor.red("              \\      .:\";'.:..\"   /"));
+        console.log(cliColor.red("              \\      .:\";'.:.\"   /"));
         console.log(cliColor.red("                  (M^^.^~~:.'\")."));
         console.log(cliColor.red("            -   (/  .    . . \\ \\)  -"));
         console.log(cliColor.red("               ((| :. ~ ^  :. .|))"));
@@ -18,4 +18,4 @@ function showExplosion(isHit) {
     }
 }
 
-export default { showExplosion };
+module.exports = { showExplosion };

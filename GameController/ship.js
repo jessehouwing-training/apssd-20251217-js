@@ -5,6 +5,7 @@ class Ship {
         this.color = color;
         this.positions = [];
         this.hitPositions = [];
+        this.isFleetDestroyed = false;
     }
 
     addPosition(position) {
@@ -15,10 +16,22 @@ class Ship {
         this.hitPositions.push(position);
     }
 
-    isSunk() {
-        // treat as sunk when every position is present in hitPositions
-        return this.positions.length > 0 && this.positions.every(pos => this.hitPositions.some(hit => JSON.stringify(hit) === JSON.stringify(pos)));
+   isSunk() {
+        this.isFleetDestroyed = this.hitPositions.length >= this.size;
+            return (
+                this.positions.length > 0 &&
+                this.positions.every(pos =>
+                    this.hitPositions.some(hit => {
+                        if (typeof pos.equals === 'function') return pos.equals(hit);
+                        const colPos = (pos.column && pos.column.value !== undefined) ? pos.column.value : pos.column;
+                        const colHit = (hit.column && hit.column.value !== undefined) ? hit.column.value : hit.column;
+                        return colPos === colHit && pos.row === hit.row;
+                    })
+                )
+            );
     }
+    
+    
 }
 
 module.exports = Ship;

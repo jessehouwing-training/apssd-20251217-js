@@ -3,9 +3,9 @@ const readline = require('readline-sync');
 const gameController = require("./GameController/gameController.js");
 const cliColor = require('cli-color');
 const beep = require('beepbeep');
-const position = require("./GameController/position.js");
+const Position = require("./GameController/position.js");
 const letters = require("./GameController/letters.js");
-const { showExplosion } = require('./ui/explosion.js').default;
+const { showExplosion } = require('./ui/explosion.js');
 let telemetryWorker;
 
 class Battleship {
@@ -61,6 +61,22 @@ class Battleship {
             console.log(isHit ? cliColor.green("Yeah ! Nice hit !") : cliColor.red("Missed !"));
            
             console.log();
+
+            console.log(this.enemyFleet);
+
+            if(this.enemyFleet.some(ship => ship.isSunk())) {
+                this.enemyFleet.forEach(ship => {
+                    if(ship.isSunk()) {
+                        console.log(cliColor.green(`*** You sunk the enemy's ${ship.name}! ***`));
+                    } 
+
+                    if(ship.isFleetDestroyed) {
+                        console.log(cliColor.green(`*** You have sunk all enemy's ${ship.name}s! ***`));
+                    }
+                });
+            }
+
+
             console.log(cliColor.green("========================================="));
             // Check if player won
             if (gameController.areAllShipsSunk(this.enemyFleet)) {
@@ -97,8 +113,8 @@ class Battleship {
 
     static ParsePosition(input) {
         var letter = letters.get(input.toUpperCase().substring(0, 1));
-        var number = parseInt(input.substring(1, 2), 10);
-        return new position(letter, number);
+        var number = parseInt(input.substring(1), 10);
+        return new Position(letter, number);
     }
 
     GetRandomPosition() {
@@ -106,8 +122,8 @@ class Battleship {
         var lines = 8;
         var rndColumn = Math.floor((Math.random() * lines));
         var letter = letters.get(rndColumn + 1);
-        var number = Math.floor((Math.random() * rows));
-        var result = new position(letter, number);
+        var number = Math.floor((Math.random() * rows)) + 1;
+        var result = new Position(letter, number);
         return result;
     }
 
@@ -135,27 +151,27 @@ class Battleship {
     InitializeEnemyFleet() {
         this.enemyFleet = gameController.InitializeShips();
 
-        this.enemyFleet[0].addPosition(new position(letters.B, 4));
-        this.enemyFleet[0].addPosition(new position(letters.B, 5));
-        this.enemyFleet[0].addPosition(new position(letters.B, 6));
-        this.enemyFleet[0].addPosition(new position(letters.B, 7));
-        this.enemyFleet[0].addPosition(new position(letters.B, 8));
+        this.enemyFleet[0].addPosition(new Position(letters.B, 4));
+        this.enemyFleet[0].addPosition(new Position(letters.B, 5));
+        this.enemyFleet[0].addPosition(new Position(letters.B, 6));
+        this.enemyFleet[0].addPosition(new Position(letters.B, 7));
+        this.enemyFleet[0].addPosition(new Position(letters.B, 8));
 
-        this.enemyFleet[1].addPosition(new position(letters.E, 6));
-        this.enemyFleet[1].addPosition(new position(letters.E, 7));
-        this.enemyFleet[1].addPosition(new position(letters.E, 8));
-        this.enemyFleet[1].addPosition(new position(letters.E, 1));
+        this.enemyFleet[1].addPosition(new Position(letters.E, 6));
+        this.enemyFleet[1].addPosition(new Position(letters.E, 7));
+        this.enemyFleet[1].addPosition(new Position(letters.E, 8));
+        this.enemyFleet[1].addPosition(new Position(letters.E, 1));
 
-        this.enemyFleet[2].addPosition(new position(letters.A, 3));
-        this.enemyFleet[2].addPosition(new position(letters.B, 3));
-        this.enemyFleet[2].addPosition(new position(letters.C, 3));
+        this.enemyFleet[2].addPosition(new Position(letters.A, 3));
+        this.enemyFleet[2].addPosition(new Position(letters.B, 3));
+        this.enemyFleet[2].addPosition(new Position(letters.C, 3));
 
-        this.enemyFleet[3].addPosition(new position(letters.F, 8));
-        this.enemyFleet[3].addPosition(new position(letters.G, 8));
-        this.enemyFleet[3].addPosition(new position(letters.H, 8));
+        this.enemyFleet[3].addPosition(new Position(letters.F, 8));
+        this.enemyFleet[3].addPosition(new Position(letters.G, 8));
+        this.enemyFleet[3].addPosition(new Position(letters.H, 8));
 
-        this.enemyFleet[4].addPosition(new position(letters.C, 5));
-        this.enemyFleet[4].addPosition(new position(letters.C, 6));
+        this.enemyFleet[4].addPosition(new Position(letters.C, 5));
+        this.enemyFleet[4].addPosition(new Position(letters.C, 6));
     }
 }
 
